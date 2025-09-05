@@ -1,0 +1,25 @@
+name: Deploying in the production
+on:
+  push:
+      branches:
+        - "main"
+jobs:
+  # redploying_frontend:
+  #   name: Deploying the frontend to staging 
+  redeploying_everything:
+    run-on: ubuntu-latest
+    name: Deploying to the staging cluster
+    steps: 
+     
+      - run: |
+          echo "${{scerets.SSH_PRIVATE_KEY}}" &> ~/ssh_key
+          ssh -i `/ssh_key root@64.12.411.11
+          cd week-25-ci-next-app/ && git pull
+          pnpm install
+          pnpm run build
+          pm2 restart fe-server
+          pm2 restart http-server
+          pm2 restart ws-server
+
+
+
